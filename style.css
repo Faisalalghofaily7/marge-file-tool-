@@ -1,0 +1,151 @@
+:root {
+  --accent: #1f6feb;
+  --accent-dark: #1550ad;
+  --border: #d0d7de;
+  --bg: #f6f8fa;
+  --text: #24292f;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+}
+
+.container {
+  max-width: 640px;
+  margin: 48px auto;
+  padding: 32px;
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+}
+
+h1 {
+  margin-top: 0;
+  font-size: 1.6rem;
+}
+
+.subtitle {
+  color: #57606a;
+  margin-top: -8px;
+  margin-bottom: 24px;
+}
+
+.dropzone {
+  border: 2px dashed var(--border);
+  border-radius: 10px;
+  padding: 40px 20px;
+  text-align: center;
+  transition: background 0.15s, border-color 0.15s;
+}
+
+.dropzone.dragover {
+  background: #eef4ff;
+  border-color: var(--accent);
+}
+
+.dropzone p {
+  margin: 6px 0;
+}
+
+.btn {
+  display: inline-block;
+  padding: 8px 18px;
+  background: #f3f4f6;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 0.95rem;
+}
+
+.btn.primary {
+  background: var(--accent);
+  color: #fff;
+  border: none;
+  font-weight: 600;
+  padding: 10px 20px;
+}
+
+.btn.primary:hover {
+  background: var(--accent-dark);
+}
+
+.btn.primary:disabled {
+  background: #9db8e8;
+  cursor: not-allowed;
+}
+
+#fileListSection, #optionsSection {
+  margin-top: 28px;
+}
+
+#fileList {
+  list-style: none;
+  padding: 0;
+  margin: 12px 0 0;
+}
+
+#fileList li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 12px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  margin-bottom: 6px;
+  font-size: 0.9rem;
+}
+
+#fileList li .remove {
+  cursor: pointer;
+  color: #cf222e;
+  border: none;
+  background: none;
+  font-size: 1rem;
+}
+
+.radio, .checkbox {
+  display: block;
+  margin: 10px 0;
+  font-size: 0.92rem;
+  line-height: 1.4;
+}
+
+.output-name {
+  margin: 20px 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.output-name input {
+  padding: 6px 10px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  font-size: 0.95rem;
+  flex: 1;
+}
+
+#status {
+  margin-top: 14px;
+  font-size: 0.9rem;
+  min-height: 1.2em;
+}
+
+#status.error {
+  color: #cf222e;
+}
+
+#status.success {
+  color: #1a7f37;
+}
+
+.hidden {
+  display: none;
+}

@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Excel Merger</title>
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="container">
+    <h1>Excel File Merger</h1>
+    <p class="subtitle">Combine multiple .xlsx / .xls / .csv files into one workbook — everything happens in your browser, files are never uploaded anywhere.</p>
+
+    <div id="dropzone" class="dropzone">
+      <p><strong>Drag &amp; drop Excel files here</strong></p>
+      <p>or</p>
+      <label for="fileInput" class="btn">Choose Files</label>
+      <input type="file" id="fileInput" accept=".xlsx,.xls,.csv" multiple hidden />
+    </div>
+
+    <div id="fileListSection" class="hidden">
+      <h2>Files to merge</h2>
+      <ul id="fileList"></ul>
+    </div>
+
+    <div id="optionsSection" class="hidden">
+      <h2>Merge mode</h2>
+      <label class="radio">
+        <input type="radio" name="mergeMode" value="stack" checked />
+        Stack rows — combine the first sheet of every file into one sheet (use when all files share the same columns)
+      </label>
+      <label class="radio">
+        <input type="radio" name="mergeMode" value="separate" />
+        One sheet per file — keep each file's sheets separate, in a single workbook
+      </label>
+
+      <label class="checkbox" id="sourceColWrap">
+        <input type="checkbox" id="addSourceColumn" checked />
+        Add a "Source File" column (stack mode only)
+      </label>
+
+      <div class="output-name">
+        <label for="outputName">Output file name</label>
+        <input type="text" id="outputName" value="merged" />
+        <span>.xlsx</span>
+      </div>
+
+      <button id="mergeBtn" class="btn primary">Merge &amp; Download</button>
+      <p id="status" role="status"></p>
+    </div>
+  </div>
+
+  <script src="vendor/xlsx.full.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
